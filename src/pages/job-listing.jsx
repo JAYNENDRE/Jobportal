@@ -36,17 +36,20 @@ const JobListing = () => {
   useEffect(() => {
     if (rawJobs) {
       const enrichedJobs = rawJobs.map((job) => {
-        // First, try to find company from API response
+        // First check if job already has company data from Supabase
+        if (job.company) {
+          return {
+            ...job,
+            company: job.company,
+          };
+        }
+
+        // If no company data in job, try to find from API response
         let company = apiCompanies.find((c) => c.id === job.company_id);
 
         // If no company found in API, try to find in local companies data
         if (!company && job.company_id) {
           company = localCompanies.find((c) => c.id === job.company_id);
-        }
-
-        // If still no company found, check if job has company data from Supabase
-        if (!company && job.company) {
-          company = job.company;
         }
 
         // 🔧 TEMPORARY FIX: Manual override for specific job titles

@@ -79,7 +79,7 @@ export async function saveJob(alreadySaved, saveData) {
 
     return data;
   }
-} 
+}
 
 // get my created jobs
 export async function getMyJobs({ recruiter_id }) {
